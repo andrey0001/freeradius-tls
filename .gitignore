@@ -1,0 +1,10 @@
+# Environments
+.env
+
+# Certificates / Private Keys
+*.key
+crt/
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+services:
+  freeradius:
+    build: .
+    container_name: freeradius
+    restart: unless-stopped
+    volumes:
+      - ./crt:/etc/raddb/certs/live:ro
+    ports:
+      - "3812:1812/udp"
+      - "3813:1813/udp"
+      - "2083:2083/tcp"
+    env_file:
+      - .env
+    environment:
+      - TZ=UTC
