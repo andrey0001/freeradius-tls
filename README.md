@@ -22,10 +22,12 @@ Ensure your project directory is organized as follows:
 ├── Dockerfile            # Container build instructions
 ├── docker-compose.yaml   # Service orchestration
 ├── radius-setup.sh       # Configuration & Entrypoint script
-└── crt/                  # Your certificates - IGNORED BY GIT (Create manually)
-    ├── Freeradius.crt    # Main server certificate
-    ├── Freeradius.key    # Main server private key
-    └── trusted/          # Folder containing all trusted CA .crt files
+├── crt/                  # Your certificates - IGNORED BY GIT (Create manually)
+│   ├── Freeradius.crt    # Main server certificate
+│   ├── Freeradius.key    # Main server private key
+│   └── trusted/          # Folder containing all trusted CA .crt files
+└── logs/                 # Optional: Persistent logs
+    └── radacct/          # RADIUS accounting logs (detail/daily files)
 ```
 
 ---
@@ -79,6 +81,12 @@ docker compose up -d --build
 ```bash
 docker compose logs -f
 ```
+
+### Accounting Logs (`radacct`)
+RADIUS accounting data is stored in the `detail` format within the container at `/var/log/radius/radacct/`.
+*   **Optional Persistence:** If you want to keep accounting logs even after the container is destroyed, ensure the `./logs/radacct` volume is enabled in `docker-compose.yaml`.
+*   **Format:** Logs are organized by client IP address and rotated daily.
+*   **Permissions:** The `radius-setup.sh` script automatically handles the necessary permissions for the log directory.
 
 ### Updating Configuration
 If you change `RADIUS_SECRET` or `LOG_REQUESTS`:
