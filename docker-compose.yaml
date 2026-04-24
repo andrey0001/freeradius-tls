@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./crt:/etc/raddb/certs/live:ro
+      - ./logs/radacct:/var/log/radius/radacct
     ports:
       - "3812:1812/udp"
       - "3813:1813/udp"

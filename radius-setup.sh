@@ -122,6 +122,11 @@ fi
 chown -R root:radius ${RADDB} 2>/dev/null || true
 chmod -R 750 ${RADDB} 2>/dev/null || true
 
+# Ensure log directory exists and is writable by the radius user
+mkdir -p /var/log/radius/radacct
+chown -R radius:radius /var/log/radius
+chmod -R 755 /var/log/radius
+
 # Fix for generated certificates (not the mounted ones)
 chmod 640 ${CERTS_DIR}/*.pem 2>/dev/null || true
 
